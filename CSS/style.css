@@ -1,0 +1,829 @@
+/* Importando a fonte do projeto */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* Paleta de Cores: 
+#010400 (Quase Preto - Fundo)
+#6C6C6C (Cinza Escuro)
+#FFFFFF (Branco)
+#62BBC1 (Ciano - Destaque)
+#EC058E (Magenta - Destaque)
+#821F5A (Borgonha/Púrpura - Gradiente Escuro)
+*/
+
+/* Reset do CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat", sans-serif;
+}
+
+/* Fundo da página em preto */
+body {
+    background-color: #010400; /* Usando #010400 para o fundo */
+}
+
+/* ------------------------------------ */
+/* CONFIGURAÇÃO DO TOPO E NAVBAR (FIXA) */
+/* ------------------------------------ */
+.topo {
+    width: 100%;
+    height: auto;
+    position: fixed;
+    top: 0; 
+    z-index: 1000;
+}
+
+.navbar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    padding: 16px 32px; 
+    /* Estilo padrão da navbar */
+    background-color: rgba(1, 4, 0, 0.9); /* Usando #010400 com opacidade */
+    backdrop-filter: blur(5px);
+    /* Adicionada transição para o efeito de rolagem */
+    transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* ESTILO DA NAVBAR AO ROLAR (Adicionado pelo JavaScript) */
+.navbar.scrolled {
+    background-color: rgba(1, 4, 0, 0.95); /* Levemente mais opaco */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7); /* Sombra para elevação */
+}
+
+.img-brand {
+    width: 150px;
+    height: 82px;
+}
+
+.nav-list {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-link {
+    text-decoration: none;
+    font-weight: 600;
+    color: #FFFFFF;
+    padding: 8px 12px;
+    border-radius: 8px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Efeito de borda neon no hover dos links da navbar */
+.nav-link::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #EC058E, #62BBC1);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.nav-link:hover {
+    color: #FFFFFF;
+}
+
+.nav-link:hover::before {
+    opacity: 1;
+}
+
+/* Esconder o botão CTA mobile por padrão */
+.cta-mobile-item {
+    display: none;
+}
+
+.button-cta {
+    width: 160px; 
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #EC058E, #62BBC1);
+    box-shadow: 0 0 10px rgba(98, 187, 193, 0.5);
+    transition: transform 0.3s ease;
+}
+
+.button-cta:hover {
+    transform: scale(1.05);
+}
+
+/* Botão Hamburguer (Label, Inicialmente escondido em desktop) */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0;
+    position: relative;
+    width: 30px; 
+    height: 24px;
+}
+
+/* Esconde a checkbox usada para o menu (funcionalidade sem JS) */
+.nav-checkbox {
+    display: none;
+}
+
+/* Estilos para as linhas do menu toggle */
+.menu-toggle::before,
+.menu-toggle::after,
+.menu-toggle-line {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 3px;
+    background-color: #62BBC1; /* Cor do ícone */
+    border-radius: 5px;
+    left: 0;
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+.menu-toggle::before { top: 0; content: '';} /* Conteúdo precisa estar aqui para o ::before/::after funcionar no label */
+.menu-toggle::after { bottom: 0; content: '';} /* Conteúdo precisa estar aqui para o ::before/::after funcionar no label */
+.menu-toggle-line { top: 50%; transform: translateY(-50%); } 
+
+
+/* ------------------------------------ */
+/* CONFIGURAÇÃO DA HERO SECTION */
+/* ------------------------------------ */
+.hero-section {
+    width: 100%;
+    height: 690px;
+    background-image: url(../Assets/Imagens/lading-page.jpeg);
+    background-size: cover;
+    background-position: center;
+    margin-top: 114px; /* Compensação da navbar de desktop */
+}
+
+.linear-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding: 32px;
+    background: linear-gradient(360deg, #010400 0%, #010400bb 50%, #01040050 75%, #0104001f 90%, #0104000a 100%);
+}
+
+
+.texto-hero-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 32px;
+    color: #FFFFFF;
+}
+
+.titulo-hero {
+    font-size: 52px;
+    background: linear-gradient(135deg, #EC058E, #62BBC1);
+    display: inline-block;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    text-align: center;
+}
+
+
+.description-hero {
+    text-align: center;
+    font-size: 18px;
+}
+
+.button-hero-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    padding: 8px;
+}
+
+/* ------------------------------------ */
+/* CONFIGURAÇÃO DOS CURSOS */
+/* ------------------------------------ */
+.cursos {
+    padding: 100px 40px;
+    text-align: center;
+    background-color: #010400;
+}
+
+.cursos h2 {
+    font-size: 48px;
+    background: linear-gradient(90deg, #EC058E, #62BBC1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-fill-color: transparent;
+    margin-bottom: 60px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background-color: #1a1a1a;
+    padding: 30px;
+    border-radius: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #333;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(98, 187, 193, 0.2);
+}
+
+.card h3 {
+    color: #62BBC1;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #aaaaaa;
+    margin-bottom: 25px;
+}
+
+.btn-card {
+    background: linear-gradient(135deg, #EC058E, #62BBC1);
+    color: white;
+    padding: 10px 25px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: opacity 0.3s;
+}
+
+.btn-card:hover {
+    opacity: 0.8;
+}
+
+/* ------------------------------------ */
+/* ATIVIDADES PRATICAS */
+/* ------------------------------------ */
+.atividades-praticas {
+    padding: 100px 28px;
+    background-color: #010400;
+}
+
+.atividades-praticas .container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.section-title {
+    font-size: 56px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 100px;
+    background: linear-gradient(90deg, #EC058E, #62BBC1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.atividades-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 38px;
+    padding: 0 20px;
+}
+
+.atividade-item {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.bullet {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #EC058E, #62BBC1);
+    flex-shrink: 0;
+    box-shadow: 0 0 25px rgba(236, 5, 142, 0.6);
+    transition: all 0.4s ease;
+}
+
+.atividade-item p {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #FFFFFF;
+    background-color: #0f0f0f;
+    padding: 24px 40px;
+    border-radius: 60px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.atividade-item p::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 60px;
+    background: linear-gradient(45deg, #EC058E, #62BBC1, #821F5A);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.atividade-item:hover .bullet {
+    transform: scale(1.4);
+    box-shadow: 0 0 40px rgba(98, 187, 193, 0.9);
+}
+
+.atividade-item:hover p {
+    transform: translateY(-8px);
+    background-color: #1a1a1a;
+}
+
+.atividade-item:hover p::before {
+    opacity: 1;
+}
+
+/* ------------------------------------ */
+/* ESTILOS DA SEÇÃO DE IA */
+/* ------------------------------------ */
+.ia-section {
+    min-height: 100vh;
+    padding: 100px 40px;
+    background-color: #010400;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.ia-title {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #EC058E, #62BBC1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.ia-subtitle {
+    font-size: 22px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 40px;
+}
+
+.ia-cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+    max-width: 800px;
+}
+
+.ia-card {
+    background-color: #313131;
+    padding: 30px 40px;
+    border-radius: 15px;
+    text-align: left;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #4d4d4d;
+}
+
+.ia-card:hover {
+    transform: translateX(10px);
+    box-shadow: 0 0 25px rgba(98, 187, 193, 0.4);
+}
+
+.ia-card-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #62BBC1;
+    margin-bottom: 5px;
+}
+
+.ia-card-description {
+    font-size: 18px;
+    color: #cccccc;
+}
+
+/* ------------------------------------ */
+/* FOOTER */
+/* ------------------------------------ */
+footer {
+    text-align: center;
+    padding: 40px;
+    background-color: #010400;
+    color: #6C6C6C; /* Cinza escuro para texto discreto */
+    font-size: 14px;
+    border-top: 1px solid #1a1a1a;
+}
+
+/* ------------------------------------ */
+/* MODAL DE LOGIN/REGISTRO */
+/* ------------------------------------ */
+.modal {
+    display: none; /* Escondido por padrão */
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.9); /* Fundo escuro semi-transparente */
+    backdrop-filter: blur(4px);
+    padding-top: 60px;
+}
+
+.modal-content {
+    background-color: #010400; /* Fundo do modal */
+    margin: 5% auto; /* 5% do topo e centralizado horizontalmente */
+    padding: 40px;
+    border: 1px solid #333;
+    width: 90%;
+    max-width: 450px;
+    border-radius: 15px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    border: 2px solid;
+    border-image: linear-gradient(45deg, #EC058E, #62BBC1) 1;
+}
+
+.modal-title {
+    color: #62BBC1;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+.close-btn {
+    color: #6C6C6C;
+    float: right;
+    font-size: 36px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: #EC058E;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    color: #FFFFFF;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 2px solid #6C6C6C;
+    background-color: #1a1a1a;
+    color: #FFFFFF;
+    font-size: 16px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #62BBC1;
+    outline: none;
+    box-shadow: 0 0 10px rgba(98, 187, 193, 0.5);
+}
+
+.modal-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #EC058E, #62BBC1);
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.3s, transform 0.3s;
+    margin-top: 10px;
+}
+
+.modal-button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.modal-register-text {
+    text-align: center;
+    color: #6C6C6C;
+    margin-top: 20px;
+}
+
+.register-link {
+    color: #EC058E;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.register-link:hover {
+    color: #62BBC1;
+}
+
+/* ------------------------------------ */
+/* MEDIA QUERIES (RESPONSIVIDADE TABLET) */
+/* ------------------------------------ */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    /* --- TOPO / NAVBAR --- */
+    .navbar {
+        padding: 16px 25px;
+    }
+
+    .img-brand {
+        width: 130px; 
+        height: 70px;
+    }
+
+    .nav-list {
+        gap: 15px;
+    }
+
+    .button-cta {
+        width: 130px; 
+    }
+
+    /* --- HERO SECTION --- */
+    .hero-section {
+        height: 600px;
+        margin-top: 102px; 
+    }
+
+    .titulo-hero {
+        font-size: 44px;
+    }
+
+    /* --- CURSOS --- */
+    .cursos {
+        padding: 80px 30px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    /* --- ATIVIDADES PRÁTICAS --- */
+    .section-title {
+        font-size: 48px;
+        margin-bottom: 80px;
+    }
+
+    .atividade-item p {
+        font-size: 18px;
+        padding: 20px 30px;
+    }
+}
+
+
+/* ------------------------------------ */
+/* MEDIA QUERIES (RESPONSIVIDADE MOBILE) */
+/* ------------------------------------ */
+@media (max-width: 768px) {
+
+    /* --- TOPO / NAVBAR --- */
+    .navbar {
+        justify-content: space-between;
+        padding: 12px 20px;
+    }
+
+    .img-brand {
+        width: 120px; 
+        height: 66px;
+    }
+    
+    .cta-desktop {
+        display: none;
+    }
+    
+    .cta-mobile-item {
+        display: block; 
+        margin-top: 25px;
+        margin-bottom: 10px; 
+    }
+
+    .menu-toggle {
+        display: block; /* Mostra o botão hambúrguer (o label) */
+    }
+
+    /* Lógica do Menu Apenas com CSS (o checkbox deve ser um irmão do toggle e da list) */
+    .nav-checkbox:checked ~ .nav-list {
+        display: flex; /* Mostra a lista quando o checkbox está marcado */
+    }
+
+    /* ANIMAÇÃO: Transformação para o 'X' */
+    /* Usando `~ .menu-toggle` que agora é o LABEL */
+    .nav-checkbox:checked ~ .menu-toggle::before {
+        transform: rotate(45deg);
+        top: 50%;
+        transform-origin: center;
+        margin-top: -1.5px;
+    }
+
+    .nav-checkbox:checked ~ .menu-toggle::after {
+        transform: rotate(-45deg);
+        bottom: 50%;
+        transform-origin: center;
+        margin-bottom: -1.5px;
+    }
+
+    .nav-checkbox:checked ~ .menu-toggle .menu-toggle-line {
+        opacity: 0; 
+        transform: scaleX(0);
+    }
+    /* Fim da Animação */
+
+    .nav-list {
+        display: none; /* Esconde a lista por padrão */
+        flex-direction: column;
+        position: absolute;
+        top: 90px; 
+        left: 0;
+        width: 100%;
+        background-color: #010400; 
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+        padding: 20px 0;
+        text-align: center;
+    }
+    
+    .nav-list .nav-item {
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    .nav-link {
+        display: block;
+        padding: 12px;
+        width: 80%;
+        margin: 0 auto;
+    }
+    
+    .cta-mobile-item .button-cta {
+        width: 80%;
+        margin: 0 auto;
+    }
+
+    /* --- HERO SECTION --- */
+    .hero-section {
+        margin-top: 90px; 
+        height: 550px; 
+        background-position: 70% top; /* Posiciona melhor a imagem para mobile */
+    }
+
+    .linear-container {
+        background: linear-gradient(360deg, #010400 0%, #010400cc 50%, #01040080 75%, #0104001f 90%, #0104000a 100%);
+    }
+
+    .texto-hero-container {
+        padding: 16px;
+        gap: 16px;
+    }
+    
+    .titulo-hero {
+        font-size: 38px; 
+    }
+
+    .description-hero {
+        font-size: 16px; 
+    }
+
+    .button-hero-container {
+        flex-direction: column; 
+        align-items: center;
+        gap: 15px;
+    }
+
+    .button-cta {
+        width: 220px; 
+    }
+
+
+    /* --- CURSOS --- */
+    .cursos {
+        padding: 60px 20px;
+    }
+
+    .cursos h2 {
+        font-size: 36px;
+        margin-bottom: 40px;
+    }
+
+    .cards {
+        max-width: 400px;
+    }
+
+    /* --- ATIVIDADES PRÁTICAS --- */
+    .atividades-praticas {
+        padding: 60px 10px;
+    }
+
+    .section-title {
+        font-size: 40px;
+        margin-bottom: 60px;
+    }
+
+    .atividade-item {
+        gap: 20px;
+    }
+
+    .atividade-item p {
+        font-size: 16px;
+        padding: 16px 25px;
+        border-radius: 40px;
+    }
+
+    .atividade-item p::before {
+        border-radius: 40px;
+    }
+    
+    .bullet {
+        width: 20px;
+        height: 20px;
+    }
+    
+    /* --- IA SECTION --- */
+    .ia-section {
+        padding: 60px 20px;
+        min-height: auto;
+    }
+
+    .ia-title {
+        font-size: 36px;
+    }
+
+    .ia-subtitle {
+        font-size: 18px;
+        margin-bottom: 20px;
+    }
+    
+    .ia-card {
+        padding: 20px 30px;
+    }
+    
+    .ia-card-title {
+        font-size: 22px;
+    }
+    
+    .ia-card-description {
+        font-size: 16px;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+        padding: 20px;
+        font-size: 12px;
+    }
+
+    /* --- MODAL --- */
+    .modal-content {
+        margin: 10% auto;
+        padding: 30px;
+    }
+
+    .modal-title {
+        font-size: 24px;
+    }
+}

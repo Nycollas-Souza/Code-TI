@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./CSS/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Code TI</title>
+</head>
+<body>
+    <header class="topo">
+        <nav class="navbar">
+            <div class="brand-container">
+                <img src="./Assets/Imagens/logotipo.png" alt="Logomarca Code TI " class="img-brand">
+            </div>
+
+            <input type="checkbox" id="nav-toggle-checkbox" class="nav-checkbox"> 
+            
+            <label for="nav-toggle-checkbox" class="menu-toggle" aria-label="Abrir Menu">
+                 <span class="menu-toggle-line"></span>
+            </label>
+
+            <ul class="nav-list" id="nav-list">
+                <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="#cursos" class="nav-link">Cursos</a></li>
+                <li class="nav-item"><a href="#atividades" class="nav-link">Atividades</a></li>
+                <li class="nav-item"><a href="#ia" class="nav-link">IA</a></li> 
+                <li class="nav-item cta-mobile-item">
+                    <a href="#" class="button-cta" id="cta-mobile-btn">Criar Conta</a>
+                </li>
+            </ul>
+            
+            <div class="cta-container cta-desktop">
+                <a href="#" class="button-cta" id="cta-desktop-btn">Criar Conta</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="conteudo">
+        <section class="hero-section" id="home">
+            <div class="linear-container">
+                <div class="texto-hero-container">
+                    <h1 class="titulo-hero">Bem Vindo Á Code TI</h1>
+                    <p class="description-hero">Aprenda programação, TI, automação e inteligência artificial com cursos práticos e atualizados.</p>
+                    <div class="button-hero-container">
+                        <a href="#cursos" class="button-cta">Ver Cursos</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cursos" id="cursos">
+            <h2>Nossos Cursos</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>HTML & CSS Avançado</h3>
+                    <p>Layouts responsivos, Flexbox, Grid e animações.</p>
+                    <a href="#" class="btn-card">Acessar</a>
+                </div>
+                <div class="card">
+                    <h3>JavaScript Moderno</h3>
+                    <p>ES6+, async/await, APIs e projetos reais.</p>
+                    <a href="#" class="btn-card">Acessar</a>
+                </div>
+                <div class="card">
+                    <h3>Python para Automação</h3>
+                    <p>Web scraping, bots e produtividade extrema.</p>
+                    <a href="#" class="btn-card">Acessar</a>
+                </div>
+                <div class="card">
+                    <h3>Inteligência Artificial</h3>
+                    <p>Redes neurais, LLMs e projetos práticos.</p>
+                    <a href="#" class="btn-card">Acessar</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="atividades-praticas" id="atividades">
+            <div class="container">
+                <h2 class="section-title">Atividades Práticas</h2>
+
+                <ul class="atividades-list">
+                    <li class="atividade-item">
+                        <span class="bullet"></span>
+                        <p>Desafios semanais de lógica e algoritmos</p>
+                    </li>
+                    <li class="atividade-item">
+                        <span class="bullet"></span>
+                        <p>Projetos em grupo com GitHub</p>
+                    </li>
+                    <li class="atividade-item">
+                        <span class="bullet"></span>
+                        <p>Hackathons mensais</p>
+                    </li>
+                    <li class="atividade-item">
+                        <span class="bullet"></span>
+                        <p>Code Reviews ao vivo</p>
+                    </li>
+                    <li class="atividade-item">
+                        <span class="bullet"></span>
+                        <p>Workshops de ferramentas (VS Code, Git, Docker)</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="ia-section" id="ia">
+            <h2 class="ia-title">Inteligência Artificial</h2>
+            <p class="ia-subtitle">Explore o futuro com IA aplicada:</p>
+
+            <div class="ia-cards-container">
+                <div class="ia-card">
+                    <h3 class="ia-card-title">Machine Learning</h3>
+                    <p class="ia-card-description">Modelos preditivos com Python e Scikit-learn</p>
+                </div>
+                <div class="ia-card">
+                    <h3 class="ia-card-title">Redes Neurais</h3>
+                    <p class="ia-card-description">Deep Learning com TensorFlow e PyTorch</p>
+                </div>
+                <div class="ia-card">
+                    <h3 class="ia-card-title">Chatbots & NLP</h3>
+                    <p class="ia-card-description">Processamento de linguagem natural</p>
+                </div>
+                <div class="ia-card">
+                    <h3 class="ia-card-title">Visão Computacional</h3>
+                    <p class="ia-card-description">Reconhecimento de imagens e objetos</p>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Code TI. Todos os direitos reservados.</p>
+    </footer>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 class="modal-title">Acesso Code TI</h2>
+            <form class="login-form">
+                <div class="input-group">
+                    <label for="login-email">Email ou Nome de Usuário</label>
+                    <input type="text" id="login-email" name="login-email" required placeholder="Digite seu email ou login">
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Senha</label>
+                    <input type="password" id="login-password" name="login-password" required placeholder="Sua senha secreta">
+                </div>
+                <button type="submit" class="modal-button">Entrar</button>
+            </form>
+            <p class="modal-register-text">
+                Não tem conta? <a href="#" class="register-link">Registre-se aqui</a>
+            </p>
+        </div>
+    </div>
+    <script src="./js/script.js"></script>
+</body>
+</html>
